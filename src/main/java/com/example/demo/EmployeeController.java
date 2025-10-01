@@ -16,12 +16,12 @@ import java.net.URI;
 public class EmployeeController {
     
     @Autowired
-    private EmployeeDAO employeeDao;
+    private EmployeeManager employeeManager;
 
     // GET endpoint to fetch all employees
     @GetMapping("/")
     public Employees getEmployees() {
-        return employeeDao.getAllEmployees();
+        return employeeManager.getAllEmployees();
     }
 
     // POST endpoint to add a new employee
@@ -30,18 +30,18 @@ public class EmployeeController {
         addEmployee(@RequestBody Employee employee) {
 
             // Generate ID for the new employee
-            Integer id = employeeDao.getAllEmployees()
+            Integer employee_id = employeeManager.getAllEmployees()
                 .getEmployeeList().size() + 1;
-            employee.setId(id);
+            employee.setEmployee_id(employee_id);
 
             // Add employee to the list 
-            employeeDao.addEmployee(employee);
+            employeeManager.addEmployee(employee);
 
             // Build location URI for the new employee
             URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                     .path("/{id}")
-                    .buildAndExpand(employee.getId())
+                    .buildAndExpand(employee.getEmployee_id())
                     .toUri();
 
             return ResponseEntity.created(location).build();

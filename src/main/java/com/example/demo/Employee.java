@@ -3,44 +3,46 @@ package com.example.demo;
 //Employee entity class
 public class Employee {
     
-    private Integer id;
-    private String firstName;
-    private String lastName;
+    private Integer employee_id;
+    private String first_name;
+    private String last_name;
     private String email;
+    private String title;
 
     public Employee() {}
 
     //Default constructor
-    public Employee(Integer id, String firstName, String lastName, String email){
-        this.id = id;
-        this.firstName = firstName;
-        this.lastName = lastName;
+    public Employee(Integer employee_id, String first_name, String last_name, String email, String title){
+        this.employee_id = employee_id;
+        this.first_name = first_name;
+        this.last_name = last_name;
         this.email = email;
+        this.title = title;
     }
 
     //Getters and Setters
-    public Integer getId() {
-        return id;
+    public Integer getEmployee_id() {
+        return employee_id;
     }
 
-    public void setId(Integer id){
-        this.id = id;
+    public void setEmployee_id(Integer employee_id){
+        this.employee_id = employee_id;
     }
 
-    public String getFirstName() {
-        return firstName;
+    public String getFirst_name() {
+        return first_name;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public void setFirst_name(String first_name) {
+        this.first_name = first_name;
     }
 
-    public String getLastName() {
-        return lastName;
+    public String getLast_name() {
+        return last_name;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public void setLast_name(String last_name) {
+        this.last_name = last_name;
     }
 
     public String getEmail() {
@@ -50,9 +52,17 @@ public class Employee {
     public void setEmail(String email){
         this.email = email;
     }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title){
+        this.title = title;
+    }
     
     @Override
     public String toString(){
-        return "Employee [id=]" + id + ", firstName=" + firstName + ", lastName=" + lastName + ", email=" + email + "]"; 
+        return "Employee [id=]" + employee_id + ", first_name=" + first_name + ", last_Name=" + last_name + ", email=" + email + ", title=" + title +"]"; 
     }
 }
