@@ -7,10 +7,10 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class EmployeeManager {
 
-        private static Employees employees = new Employees();
+        private Employees employees = new Employees();
 
-        static {
-            // Initializing with sample employees
+        public  EmployeeManager() {
+            // Initializing The Constructor with sample employees
             employees.getEmployeeList()
                 .add(new Employee(1, "Prem", "Tiwari", "prem@gmail.com", "Project Manager"));
             employees.getEmployeeList()
